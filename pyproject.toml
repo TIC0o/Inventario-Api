@@ -1,0 +1,32 @@
+
+[tool.poetry]
+name = "api-inventario"
+version = "0.1.0"
+description = "API REST de gestión de inventario con pipeline de testing (pytest, coverage, behave, locust)"
+authors = ["Equipo FESC"]
+readme = "README.md"
+packages = [{include = "inventario", from = "src"}]
+
+[tool.poetry.dependencies]
+python = "^3.9"
+flask = "^3.0.0"
+flask-sqlalchemy = "^3.1.1"
+sqlalchemy = "^2.0.0"
+requests = "^2.31.0"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.3.2"
+pytest-cov = "^5.0.0"
+pytest-mock = "^3.14.0"
+behave = "^1.2.6"
+locust = "^2.29.0"
+black = "^24.8.0"
+flake8 = "^7.1.0"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--cov=src --cov-report=term-missing --cov-report=html"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
